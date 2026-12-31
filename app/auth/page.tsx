@@ -13,6 +13,20 @@ export default function AuthPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  async function handleResendConfirmation() {
+    setBusy(true);
+    setMessage("");
+    setError("");
+    const supabase = createClient();
+    const { error } = await supabase.auth.resend({ type: "signup", email });
+    if (error) {
+      setError(error.message);
+    } else {
+      setMessage("Si la cuenta existe y aún no está confirmada, enviamos un nuevo correo. Revisá también Spam.");
+    }
+    setBusy(false);
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -63,6 +77,11 @@ export default function AuthPage() {
           {message && <p className="form-message success-message">{message}</p>}
           <button className="primary-button auth-submit" type="submit" disabled={busy}>{busy ? "Un momento..." : mode === "login" ? "Ingresar" : "Crear mi cuenta"} <span>↗</span></button>
         </form>
+        {mode === "login" && (
+          <button type="button" className="back-link" onClick={handleResendConfirmation} disabled={busy}>
+            Reenviar correo de confirmación
+          </button>
+        )}
         <a className="back-link" href="/">← Volver al inicio</a>
       </section>
       <p className="auth-footnote">WINE NOTES · UNA BIBLIOTECA PARA TUS SENTIDOS</p>
