@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root { --wine: #642b3a; --wine-dark: #3d1b27; --cream: #f6f1e8; --ink: #282421; --muted: #81776e; --line: #ded6ca; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+a { color: inherit; text-decoration: none; }
+.page-shell { max-width: 1440px; margin: 0 auto; padding: 0 7.2%; }
+.topbar { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--wine-dark); font-size: 12px; font-weight: 700; letter-spacing: .19em; }
+.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--wine); border-radius: 50%; font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 0; }
+.topbar-note, .eyebrow, .footer { font-size: 9px; letter-spacing: .2em; font-weight: 700; }
+.topbar-note { color: var(--muted); }
+.hero { padding: 105px 0 112px; max-width: 790px; }
+.eyebrow { color: var(--wine); margin: 0 0 24px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-family: 'Playfair Display', serif; font-size: clamp(56px, 7vw, 94px); line-height: 1.04; font-weight: 500; letter-spacing: -.045em; margin-bottom: 25px; }
+h1 em { color: var(--wine); font-weight: 500; }
+.hero-copy { max-width: 480px; color: #71675f; font-size: 15px; line-height: 1.8; }
+.hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 36px; }
+.primary-button { display: inline-flex; align-items: center; gap: 35px; background: var(--wine); color: white; padding: 16px 19px; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+.primary-button:hover { background: var(--wine-dark); }
+.primary-button span { font-size: 16px; }
+.quiet-note { color: var(--muted); font-family: 'Playfair Display', serif; font-style: italic; font-size: 13px; }
+.modes-section { border-top: 1px solid var(--line); padding: 66px 0 95px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 35px; }
+.section-heading .eyebrow { margin-bottom: 13px; }
+h2 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 46px); font-weight: 500; letter-spacing: -.025em; margin-bottom: 0; }
+.section-intro { max-width: 260px; color: var(--muted); font-size: 12px; line-height: 1.7; margin-bottom: 5px; }
+.mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+.mode-card { min-height: 190px; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--line); background: rgba(255,255,255,.22); }
+.mode-card:last-child { border-right: 0; }
+.mode-number, .mode-time { color: var(--wine); font-size: 10px; letter-spacing: .12em; }
+.mode-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+.mode-card p { color: var(--muted); font-size: 11px; line-height: 1.6; margin-bottom: 0; max-width: 210px; }
+.mode-time { color: var(--muted); }
+.footer { min-height: 65px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 8px; }
+.footer span:first-child { color: var(--wine); }
+@media (max-width: 700px) {
+  .page-shell { padding: 0 6%; }
+  .topbar { height: 70px; }
+  .topbar-note { font-size: 8px; }
+  .hero { padding: 78px 0 82px; }
+  .hero-actions { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
+  .mode-grid { grid-template-columns: 1fr; }
+  .mode-card { min-height: 155px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .mode-card:last-child { border-bottom: 0; }
+  .footer { padding: 18px 0; align-items: flex-start; flex-direction: column; gap: 9px; }
+}
