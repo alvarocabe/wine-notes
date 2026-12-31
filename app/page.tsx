@@ -12,14 +12,14 @@ export default function Home() {
           <span className="brand-mark">W</span>
           <span>WINE NOTES</span>
         </a>
-        <span className="topbar-note">TU DIARIO DE CATA</span>
+        <a className="text-button" href="/auth">Ingresar ↗</a>
       </nav>
       <section className="hero">
         <p className="eyebrow">UN REGISTRO PERSONAL DEL VINO</p>
         <h1>Cada vino tiene<br /><em>una historia.</em></h1>
         <p className="hero-copy">Guardá tus degustaciones, ordená tus descubrimientos y construí tu propia biblioteca de vinos.</p>
         <div className="hero-actions">
-          <a className="primary-button" href="#modalidades">Explorar fichas <span>↗</span></a>
+          <a className="primary-button" href="/auth">Entrar a mi biblioteca <span>↗</span></a>
           <span className="quiet-note">Tu biblioteca, a tu manera.</span>
         </div>
       </section>
